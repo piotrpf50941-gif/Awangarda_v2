@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="description" content="Awangarda Muay Thai – progres, testy i ranking." />
+
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Awangarda">
+
+  <!-- iOS splash screens -->
+  <link rel="apple-touch-startup-image" href="splash-640x1136.png" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2)">
+  <link rel="apple-touch-startup-image" href="splash-750x1334.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2)">
+  <link rel="apple-touch-startup-image" href="splash-828x1792.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2)">
+  <link rel="apple-touch-startup-image" href="splash-1125x2436.png" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3)">
+  <link rel="apple-touch-startup-image" href="splash-1242x2208.png" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3)">
+  <link rel="apple-touch-startup-image" href="splash-1242x2688.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3)">
+  <link rel="apple-touch-startup-image" href="splash-1536x2048.png" media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2)">
+  <link rel="apple-touch-startup-image" href="splash-1668x2224.png" media="(device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2)">
+  <link rel="apple-touch-startup-image" href="splash-1668x2388.png" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2)">
+  <link rel="apple-touch-startup-image" href="splash-2048x2732.png" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2)">
+
+  <link rel="stylesheet" href="style.css" />
+  <title>Awangarda Muay Thai – Progres</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo"><img src="icon-192.png" alt="Awangarda" /></div>
+      <div>
+        <div class="title">Awangarda Muay Thai</div>
+        <div class="subtitle">Progres • Ranking • Testy</div>
+      </div>
+    </div>
+    <button id="installBtn" class="btn ghost" hidden>Zainstaluj</button>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Wskazane ćwiczenie</h2>
+      <div class="row">
+        <select id="featuredExercise"></select>
+        <button class="btn" id="saveFeatured">Ustaw</button>
+      </div>
+      <div class="hint" id="featuredHint"></div>
+    </section>
+
+    <section class="grid">
+      <section class="card">
+        <h2>Zawodnicy</h2>
+        <div class="row">
+          <input id="newAthlete" placeholder="Imię / ksywa" />
+          <button class="btn" id="addAthlete">Dodaj</button>
+        </div>
+        <ul id="athleteList" class="list"></ul>
+      </section>
+
+      <section class="card">
+        <h2>Ćwiczenia</h2>
+        <div class="row">
+          <input id="newExercise" placeholder="Dodaj ćwiczenie (np. pompki)" />
+          <button class="btn" id="addExercise">Dodaj</button>
+        </div>
+        <ul id="exerciseList" class="list"></ul>
+      </section>
+    </section>
+
+    <section class="card">
+      <h2>Dodaj wynik</h2>
+      <div class="formGrid">
+        <label>
+          Zawodnik
+          <select id="athleteSelect"></select>
+        </label>
+        <label>
+          Ćwiczenie
+          <select id="exerciseSelect"></select>
+        </label>
+        <label>
+          Data
+          <input id="dateInput" type="date" />
+        </label>
+        <label>
+          Wynik
+          <input id="valueInput" type="number" min="0" step="1" placeholder="np. 35" />
+        </label>
+        <label class="span2">
+          Notatka (opcjonalnie)
+          <input id="noteInput" placeholder="np. po sparingu, zmęczenie 7/10" />
+        </label>
+      </div>
+      <div class="row">
+        <button class="btn" id="saveEntry">Zapisz</button>
+        <button class="btn ghost" id="clearAll">Wyczyść dane (lokalnie)</button>
+      </div>
+      <div class="hint">Dane są zapisywane w telefonie/kompie (offline). Wersja A bez logowania i bez serwera.</div>
+    </section>
+
+    <section class="card">
+      <h2>Progres</h2>
+      <div class="row">
+        <label class="grow">
+          Filtr zawodnik
+          <select id="filterAthlete"></select>
+        </label>
+        <label class="grow">
+          Filtr ćwiczenie
+          <select id="filterExercise"></select>
+        </label>
+      </div>
+
+      <div class="stats" id="stats"></div>
+
+      <div class="chartWrap">
+        <svg id="chart" viewBox="0 0 800 260" aria-label="Wykres progresu"></svg>
+      </div>
+
+      <h3>Historia wpisów</h3>
+      <div id="history" class="history"></div>
+    </section>
+
+    <section class="card">
+      <h2>Eksport</h2>
+      <div class="row">
+        <button class="btn" id="exportXlsxGroup">Pobierz XLSX (grupa)</button>
+        <button class="btn ghost" id="exportXlsxPerson">Pobierz XLSX (osoba z filtra)</button>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <button class="btn" id="exportPdfGroup">Pobierz PDF (grupa)</button>
+        <button class="btn ghost" id="exportPdfPerson">Pobierz PDF (osoba z filtra)</button>
+      </div>
+      <div class="hint">Eksport bierze pod uwagę aktualny filtr ćwiczenia. Dla „osoba z filtra” wybierz zawodnika w filtrze. PDF jest prostym raportem tekstowym (A4).</div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <span>Awangarda • offline PWA • v1</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
